@@ -22,7 +22,7 @@ if d.empty:
     st.stop()
 
 repeat = (d.customer_id.value_counts() >= 2).mean()
-k = st.columns(6)
+k = st.columns(3) + st.columns(3)
 k[0].metric("Orders", f"{len(d):,}")
 k[1].metric("GMV (INR)", f"{d.gmv.sum()/1e7:.2f} cr")
 k[2].metric("AOV (INR)", f"{d.gmv.mean():.0f}")
